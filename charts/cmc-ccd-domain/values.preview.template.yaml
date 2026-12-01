@@ -9,17 +9,6 @@ nodejs:
   autoscaling:
     enabled: false
 
-idam-pr:
-  releaseNameOverride: ${SERVICE_NAME}-idam-pr
-  enabled: true
-  redirect_uris:
-    XUI:
-      - https://xui-${SERVICE_FQDN}/oauth2/callback
-    CCD:
-      - https://case-management-web-${SERVICE_FQDN}/oauth2redirect
-    CCD Admin:
-      - https://admin-web-${SERVICE_FQDN}/oauth2redirect
-
 xui-webapp:
   enabled: true
   nodejs:
@@ -133,8 +122,6 @@ ccd:
         USER_PROFILE_DB_HOST: ${SERVICE_NAME}-postgresql
         IDAM_ADMIN_WEB_SERVICE_KEY: ${ADMIN_S2S_KEY}
         IDAM_OAUTH2_AW_CLIENT_SECRET: ${ADMIN_WEB_IDAM_SECRET}
-    idam-pr:
-      enabled: true
 
   ccd-case-management-web:
     nodejs:
@@ -147,8 +134,6 @@ ccd:
         APPINSIGHTS_ENABLED: false
       ingressHost: case-management-web-${SERVICE_FQDN}
       ingressIP: ${INGRESS_IP}
-    idam-pr:
-      enabled: true
 
   ccd-api-gateway-web:
     nodejs:
