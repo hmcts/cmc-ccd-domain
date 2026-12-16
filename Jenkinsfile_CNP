@@ -1,5 +1,5 @@
 #!groovy
-@Library("Infrastructure")
+@Library("Infrastructure@2.19.0")
 
 String product = "cmc"
 String component = "ccd-domain"
