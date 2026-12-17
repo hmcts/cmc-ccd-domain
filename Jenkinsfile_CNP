@@ -56,8 +56,9 @@ withPipeline("nodejs", product, component) {
   before('highleveldatasetup') {
     stageWithAgent('Generate CMC CCD domain and definition config', product) {
       env.CCD_DEF_CLAIM_STORE_BASE_URL = "http://cmc-claim-store-${env.ENVIRONMENT}.service.core-compute-${env.ENVIRONMENT}.internal"
-      withAcrClient('nonprod') {
-        withEnv(['AZURE_CONFIG_DIR=/opt/jenkins/.azure-nonprod']) {
+      def acrSubscription = env.ENVIRONMENT == 'prod' ? 'prod' : 'nonprod'
+      withAcrClient(acrSubscription) {
+        withEnv(["AZURE_CONFIG_DIR=/opt/jenkins/.azure-${acrSubscription}"]) {
           yarnBuilder.yarn('generate-excel')
         }
       }
