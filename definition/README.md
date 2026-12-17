@@ -19,10 +19,11 @@ Currently the release process is two phases. Automated definition generation in 
 
 # Developing 
 
-If you need to work with local definitions:
+Sign in with `az login` using an account with pull access to `hmctsprod`. The helper scripts log Docker into the registry before use.
 
 1. Build a new cmc-ccd-definition-importer, tagged with `dev`. In root directory:
 ```bash
+$ az acr login --name hmctsprod
 $ docker build -t hmctsprod.azurecr.io/cmc/ccd-definition-importer:dev -f definition/Dockerfile .
 ```
 
@@ -46,6 +47,7 @@ Note: if you want to make this semi-permanent also update docker-compose.yaml in
 Outputs file into {Current Directory}/releases/cmc-ccd.xlsx
 
 ```
+az acr login --name hmctsprod
 docker run --rm --name json2xlsx \
   -v $(pwd)/releases:/tmp \
   hmctsprod.azurecr.io/cmc/ccd-definition-importer:dev \

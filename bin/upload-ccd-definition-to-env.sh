@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 set -e
 
 cd "$( dirname "${BASH_SOURCE[0]}" )"
@@ -37,6 +37,8 @@ az account show &> /dev/null || {
     echo "Please run \`az login\` and follow the instructions first"
     exit 1
 }
+
+az acr login --name hmctsprod
 
 ENV=${1}
 VERSION=${2}

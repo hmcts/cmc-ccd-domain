@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-cd "$( dirname "${BASH_SOURCE}" )"
+cd "$( dirname "$0" )"
 
 require () {
   command=${1}
@@ -33,10 +33,12 @@ require az "On mac run \`brew install azure-cli\`"
 require python3 "On mac run \`brew install python3\`"
 require jq "On mac run \`brew install jq\`"
 
-az account show &> /dev/null || {
+az account show >/dev/null 2>&1 || {
     echo "Please run \`az login\` and follow the instructions first"
     exit 1
 }
+
+az acr login --name hmctsprod
 
 ENV=${1}
 VERSION=${2}
