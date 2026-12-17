@@ -174,7 +174,6 @@ ccd:
   elasticsearch:
     nameOverride: ${SERVICE_NAME}-es
     clusterName: "es"
-    imageTag: "7.17.1"
     replicas: 1
     initResources:
       limits:
@@ -210,8 +209,6 @@ ccd:
       requests:
         cpu: 1000m
         memory: 1024Mi
-    image: hmctsprod.azurecr.io/ccd/logstash
-    imageTag: "latest"
     logstashJavaOpts: -Xmx1g -Xms512M
     extraEnvs:
       - name: DATA_STORE_URL
