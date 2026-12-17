@@ -1,5 +1,5 @@
 #!groovy
-@Library("Infrastructure")
+@Library("Infrastructure@2.19.0")
 
 String product = "cmc"
 String component = "ccd-domain"
@@ -56,7 +56,12 @@ withPipeline("nodejs", product, component) {
   before('highleveldatasetup') {
     stageWithAgent('Generate CMC CCD domain and definition config', product) {
       env.CCD_DEF_CLAIM_STORE_BASE_URL = "http://cmc-claim-store-${env.ENVIRONMENT}.service.core-compute-${env.ENVIRONMENT}.internal"
-      yarnBuilder.yarn('generate-excel')
+      def acrSubscription = env.ENVIRONMENT == 'prod' ? 'prod' : 'nonprod'
+      withAcrClient(acrSubscription) {
+        withEnv(["AZURE_CONFIG_DIR=/opt/jenkins/.azure-${acrSubscription}"]) {
+          yarnBuilder.yarn('generate-excel')
+        }
+      }
       if(env.ENVIRONMENT != 'preview') {
         yarnBuilder.yarn('copy-excel-to-resources')
       }

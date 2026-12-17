@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-cd "$( dirname "${BASH_SOURCE}" )"
+cd "$( dirname "$0" )"
 
 require () {
   command=${1}
@@ -33,10 +33,12 @@ require az "On mac run \`brew install azure-cli\`"
 require python3 "On mac run \`brew install python3\`"
 require jq "On mac run \`brew install jq\`"
 
-az account show &> /dev/null || {
+az account show >/dev/null 2>&1 || {
     echo "Please run \`az login\` and follow the instructions first"
     exit 1
 }
+
+az acr login --name hmctsprod
 
 ENV=${1}
 VERSION=${2}
@@ -122,6 +124,6 @@ docker run \
   -e "CCD_DEF_FILENAME=cmc-ccd.xlsx" \
   -e "CCD_DEF_CLAIM_STORE_BASE_URL=${CLAIM_STORE_URL}" `# templated in definitions excel` \
   -e "USER_ROLES=citizen, caseworker-cmc, caseworker-cmc-systemupdate, caseworker-cmc-rparobot, letter-holder, caseworker-autotest1, caseworker-cmc-anonymouscitizen, caseworker-cmc-judge, caseworker-cmc-legaladvisor, caseworker-cmc-pcqextractor, payments, TTL-admin" \
-  hmctspublic.azurecr.io/cmc/ccd-definition-importer:${VERSION}
+  hmctsprod.azurecr.io/cmc/ccd-definition-importer:${VERSION}
 
 echo Finished

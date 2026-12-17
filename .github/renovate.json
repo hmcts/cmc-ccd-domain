@@ -1,18 +1,33 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "local>hmcts/.github:renovate-config"
+    "local>hmcts/.github:renovate-config",
+    "local>hmcts/.github//renovate/automerge-all"
   ],
   "labels": [
     "dependencies"
   ],
+  "timezone": "Europe/London",
+  "automergeSchedule": [
+    "after 7am and before 9am every weekday",
+    "after 5pm and before 8pm every weekday"
+  ],
+  "platformAutomerge": false,
+  "schedule": [
+    "after 7am and before 9am every weekday",
+    "after 5pm and before 8pm every weekday"
+  ],
+  "rebaseWhen": "behind-base-branch",
+  "automergeStrategy": "squash",
+  "prConcurrentLimit": 5,
   "helmv3": {
     "bumpVersion": "patch"
   },
-  "regexManagers": [
+  "customManagers": [
     {
-      "fileMatch": [
-        "^Dockerfile$"
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^Dockerfile$/"
       ],
       "matchStrings": [
         "datasource=(?<datasource>.*?) depName=(?<depName>.*?)( versioning=(?<versioning>.*?))?\\sARG .*?_VERSION=(?<currentValue>.*)\\s"
@@ -21,17 +36,51 @@
   ],
   "packageRules": [
     {
-      "matchPackagePatterns": [
-        "*"
-      ],
       "matchUpdateTypes": [
         "minor",
         "patch"
       ],
-      "groupName": "all non-major dependencies",
-      "groupSlug": "all-minor-patch",
-      "automerge": true
+      "groupName": "All non-major updates",
+      "groupSlug": "all-non-major",
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Keep the cnp-jenkins-library @Library bump in Jenkinsfiles out of the npm non-major group so pipeline changes are tested on their own",
+      "matchDatasources": [
+        "github-tags"
+      ],
+      "matchPackageNames": [
+        "hmcts/cnp-jenkins-library"
+      ],
+      "groupName": "Jenkins library",
+      "groupSlug": "jenkins-library"
+    },
+    {
+      "matchManagers": [
+        "helmv3"
+      ],
+      "groupName": "Helm chart updates",
+      "groupSlug": "helm-charts",
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Track pinned CCD definition images as soon as their registry tags move",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "hmctsprod.azurecr.io/ccd/definition-processor",
+        "hmctsprod.azurecr.io/ccd/definition-importer"
+      ],
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "enabled": true,
+      "schedule": [
+        "at any time"
+      ]
     }
-  ],
-  "prConcurrentLimit": 10
+  ]
 }
