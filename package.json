@@ -29,7 +29,7 @@
   "devDependencies": {
     "husky": "^9.0.11"
   },
-  "packageManager": "yarn@3.8.7",
+  "packageManager": "yarn@4.19.0",
   "resolutions": {
     "buffer-equal-constant-time@1.0.1": "patch:buffer-equal-constant-time@npm%3A1.0.1#./.yarn/patches/buffer-equal-constant-time-npm-1.0.1-41826f3419.patch"
   }
