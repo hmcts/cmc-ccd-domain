@@ -489,6 +489,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"buffer-equal-constant-time@patch:buffer-equal-constant-time@npm%3A1.0.1#./.yarn/patches/buffer-equal-constant-time-npm-1.0.1-41826f3419.patch::locator=cmc-ccd-domain%40workspace%3A.":
+  version: 1.0.1
+  resolution: "buffer-equal-constant-time@patch:buffer-equal-constant-time@npm%3A1.0.1#./.yarn/patches/buffer-equal-constant-time-npm-1.0.1-41826f3419.patch::version=1.0.1&hash=78e9dd&locator=cmc-ccd-domain%40workspace%3A."
+  checksum: a8a805870cc2a0732e90926e5148e745c120418f30333215ccc28666c134e92436938ef071176133672eddce987e355c841ca662cef392feae2495f1aceef452
+  languageName: node
+  linkType: hard
+
 "bundle-name@npm:^4.1.0":
   version: 4.1.0
   resolution: "bundle-name@npm:4.1.0"

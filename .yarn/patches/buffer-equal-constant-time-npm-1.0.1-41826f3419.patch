@@ -1,0 +1,28 @@
+diff --git a/index.js b/index.js
+index 5462c1f830bdbe79bf2b1fcfd811cd9799b4dd11..d7195c53af42bfd845a89866846dde37562214c4 100644
+--- a/index.js
++++ b/index.js
+@@ -28,14 +28,20 @@ function bufferEq(a, b) {
+ }
+ 
+ bufferEq.install = function() {
+-  Buffer.prototype.equal = SlowBuffer.prototype.equal = function equal(that) {
++  var equal = function equal(that) {
+     return bufferEq(this, that);
+   };
++  Buffer.prototype.equal = equal;
++  if (SlowBuffer && SlowBuffer.prototype) {
++    SlowBuffer.prototype.equal = equal;
++  }
+ };
+ 
+ var origBufEqual = Buffer.prototype.equal;
+-var origSlowBufEqual = SlowBuffer.prototype.equal;
++var origSlowBufEqual = SlowBuffer && SlowBuffer.prototype ? SlowBuffer.prototype.equal : undefined;
+ bufferEq.restore = function() {
+   Buffer.prototype.equal = origBufEqual;
+-  SlowBuffer.prototype.equal = origSlowBufEqual;
++  if (SlowBuffer && SlowBuffer.prototype) {
++    SlowBuffer.prototype.equal = origSlowBufEqual;
++  }
+ };
